@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:spacing="8dp">
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Not logged in"
+            android:textStyle="bold"
+            android:paddingBottom="8dp"/>
+
+        <!-- Credentials -->
+        <EditText android:id="@+id/etUsername"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Username" android:inputType="text"/>
+
+        <EditText android:id="@+id/etPassword"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Password" android:inputType="textPassword"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnLogin"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Login"/>
+            <Button android:id="@+id/btnRegister"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Register"/>
+        </LinearLayout>
+
+        <!-- Target user ID (for IDOR testing) -->
+        <EditText android:id="@+id/etTargetId"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Target user ID (leave blank = self)"
+            android:inputType="number"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnGetProfile"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Get Profile"/>
+            <Button android:id="@+id/btnDeleteUser"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Delete User"/>
+        </LinearLayout>
+
+        <!-- Notes update -->
+        <EditText android:id="@+id/etNotes"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Notes (for profile update)"/>
+        <Button android:id="@+id/btnUpdateProfile"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Update Profile"/>
+
+        <!-- Search (SQLi surface) -->
+        <EditText android:id="@+id/etSearchQuery"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Search query (try: ' OR '1'='1)"/>
+        <Button android:id="@+id/btnSearch"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Search Users"/>
+
+        <!-- Export (command injection surface) -->
+        <EditText android:id="@+id/etExportFormat"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Export format (try: json; id)"/>
+        <Button android:id="@+id/btnExport"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Export Profile"/>
+
+        <!-- Admin -->
+        <Button android:id="@+id/btnAdminList"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Admin: List All Users"/>
+
+        <!-- Output -->
+        <TextView
+            android:id="@+id/outputText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Output appears here"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:paddingTop="12dp"/>
+
+    </LinearLayout>
+</ScrollView>

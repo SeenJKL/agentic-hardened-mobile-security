@@ -1,0 +1,45 @@
+# Mobile Vulnerability Research — Python dependencies
+# Install: pip install -r requirements.txt
+
+# ── Database clients ──────────────────────────────────────────
+neo4j==5.19.0
+# chromadb Python client REMOVED — vector_db.py now talks to the
+# Chroma Docker container via plain httpx (no opentelemetry conflicts)
+numpy<2.0               # some indirect deps still use np.float_
+
+# ── AI / LLM ──────────────────────────────────────────────────
+anthropic>=0.28.0
+
+# ── Server ──────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn==0.29.0
+PyJWT==2.8.0
+
+# ── Agent orchestration ───────────────────────────────────────
+# langgraph>=0.1.0
+# langchain-core>=0.2.0
+
+# ── Static analysis helpers ───────────────────────────────────
+androguard>=3.3.5
+
+# ── Network / HTTP ────────────────────────────────────────────
+httpx>=0.27.0           # used by vector_db.py for Chroma REST calls
+requests>=2.31.0
+
+# ── Data / utils ──────────────────────────────────────────────
+pydantic>=2.7.0
+python-dotenv>=1.0.0
+rich>=13.7.0
+click>=8.1.7
+tqdm>=4.66.0
+
+# ── Dynamic analysis ─────────────────────────────────────────
+# Frida 17.x broke Java.perform in Python API (github.com/frida/frida/issues/3495)
+# Pin to 16.7.3 — last stable with reliable Android Java bridge.
+# frida-server on device MUST match this version exactly.
+frida==16.7.3
+frida-tools==12.5.1
+
+# ── Testing ───────────────────────────────────────────────────
+pytest>=8.2.0
+pytest-asyncio>=0.23.0

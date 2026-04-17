@@ -1,0 +1,20 @@
+{
+  "app_id": "com.vulnlab.client",
+  "variants": [
+    {
+      "technique": "none",
+      "label": "Original (no obfuscation)",
+      "apk_size_kb": 27175.826171875,
+      "methods_found": 200,
+      "taint_paths": 0,
+      "static_findings": 37,
+      "semgrep_findings": 11,
+      "mobsf_findings": 26,
+      "dynamic_findings": 2,
+      "fuzzing_findings": 0,
+      "total_findings": 39,
+      "errors": []
+    }
+  ],
+  "duration_s": 106.37
+}

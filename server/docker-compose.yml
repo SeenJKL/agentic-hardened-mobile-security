@@ -1,0 +1,93 @@
+version: "3.9"
+
+# VulnLab infrastructure services
+#
+# Start:  docker compose up -d
+# Stop:   docker compose down
+#
+# What runs here (infrastructure only):
+#   neo4j    — context graph (bolt://localhost:7687, browser http://localhost:7474)
+#   mobsf    — static analysis engine (http://localhost:8000)
+#   mitmproxy — network packet capture (proxy :8080, web UI :8081)
+#
+# What runs locally (NOT containerised):
+#   pipeline — python -m pipeline.obfuscation_runner ...
+#   server   — FastAPI vulnerable backend
+#   frida    — runs on emulator/device via adb
+#
+# Note on MobSF volumes:
+#   MobSF runs as uid 9901. Named volumes are created by Docker as root,
+#   causing "Cannot create config file" on startup. Use bind mounts instead.
+#   Reports are stored inside the container; extract with:
+#     docker cp mvr-mobsf:/home/mobsf/.MobSF/uploads ./data/mobsf-reports
+
+services:
+  # ── Neo4j — context graph ──────────────────────────────────────────────────
+  neo4j:
+    image: neo4j:5.18-community
+    container_name: mvr-neo4j
+    ports:
+      - "7474:7474" # browser
+      - "7687:7687" # bolt
+    environment:
+      NEO4J_AUTH: neo4j/vulnlab123
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+      NEO4J_dbms_memory_heap_initial__size: "512m"
+      NEO4J_dbms_memory_heap_max__size: "1G"
+    volumes:
+      - ./data/neo4j/data:/data # bind mount — avoids uid conflict
+      - ./data/neo4j/logs:/logs
+    healthcheck:
+      test:
+        ["CMD", "cypher-shell", "-u", "neo4j", "-p", "vulnlab123", "RETURN 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 30s
+
+  # ── MobSF — static analysis engine ────────────────────────────────────────
+  # Port mapping: host:8000 → container:8000
+  # APK/IPA files are mounted read-only so MobSF can scan them directly.
+  # Do NOT mount a named volume into /home/mobsf/.MobSF — Docker creates it
+  # owned by root, which conflicts with uid 9901 used inside the container.
+  mobsf:
+    image: opensecurity/mobile-security-framework-mobsf:latest
+    container_name: mvr-mobsf
+    ports:
+      - "8008:8000"
+    environment:
+      - MOBSF_API_KEY=mobsfapikey1234567890abcdef
+    volumes:
+      - ./data/apks:/apks:ro # APKs readable by MobSF
+      - ./data/ipa:/ipa:ro # IPAs readable by MobSF
+    healthcheck:
+      test:
+        ["CMD-SHELL", "curl -sf http://localhost:8008/ -o /dev/null || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 8
+      start_period: 90s
+
+  # ── Chroma — vector DB (optional) ─────────────────────────────────────────
+  # Used by graph_populator.py for function embedding (--embed-functions flag).
+  # Not required for the core obfuscation study pipeline.
+  # Start with: docker compose --profile embeddings up -d
+  chroma:
+    image: chromadb/chroma:0.5.0
+    container_name: mvr-chroma
+    ports:
+      - "8002:8000"
+    environment:
+      CHROMA_SERVER_AUTH_CREDENTIALS_PROVIDER: ""
+      CHROMA_SERVER_AUTH_PROVIDER: ""
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /chroma/data
+    volumes:
+      - ./data/chroma:/chroma/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

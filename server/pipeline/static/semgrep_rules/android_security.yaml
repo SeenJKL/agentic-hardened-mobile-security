@@ -1,0 +1,348 @@
+rules:
+  # ── CWE-89: SQL Injection ─────────────────────────────────────────────────
+
+  - id: android-sqlite-raw-query
+    pattern: $DB.rawQuery($QUERY, ...)
+    message: "rawQuery with potentially unsanitized input — SQL injection risk (CWE-89)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-89, owasp-mobile: M7, masvs: MSTG-ARCH-2 }
+
+  - id: android-sqlite-exec-sql
+    pattern: $DB.execSQL($SQL)
+    message: "execSQL with potentially unsanitized input — SQL injection risk (CWE-89)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-89, owasp-mobile: M7, masvs: MSTG-ARCH-2 }
+
+  - id: android-sqlite-query
+    pattern: $DB.query($TABLE, ...)
+    message: "SQLiteDatabase.query — verify parameterized (CWE-89)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-89, owasp-mobile: M7, masvs: MSTG-ARCH-2 }
+
+  # ── CWE-312: Insecure Data Storage ───────────────────────────────────────
+
+  - id: android-shared-prefs-put-string
+    pattern: $E.putString($KEY, $VAL)
+    message: "SharedPreferences write — verify no sensitive data stored (CWE-312)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-312, owasp-mobile: M9, masvs: MSTG-STORAGE-1 }
+
+  - id: android-shared-prefs-put-int
+    pattern: $E.putInt($KEY, $VAL)
+    message: "SharedPreferences write — verify no sensitive data stored (CWE-312)"
+    languages: [java, kotlin]
+    severity: INFO
+    metadata: { cwe: CWE-312, owasp-mobile: M9, masvs: MSTG-STORAGE-1 }
+
+  - id: android-allow-backup
+    pattern: android:allowBackup="true"
+    message: "allowBackup=true — app data backed up to untrusted storage (CWE-312)"
+    languages: [xml]
+    severity: WARNING
+    metadata: { cwe: CWE-312, owasp-mobile: M9, masvs: MSTG-STORAGE-8 }
+
+  - id: android-world-readable
+    pattern: openFileOutput($NAME, MODE_WORLD_READABLE)
+    message: "World-readable file mode (CWE-312)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-312, owasp-mobile: M9, masvs: MSTG-STORAGE-2 }
+
+  # ── CWE-532: Sensitive Data in Logs ──────────────────────────────────────
+
+  - id: android-log-debug
+    pattern: Log.d($TAG, ...)
+    message: "Log.d — debug log readable by other apps on device (CWE-532)"
+    languages: [java]
+    severity: INFO
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  - id: android-log-error
+    pattern: Log.e($TAG, ...)
+    message: "Log.e — error log may leak stack trace or sensitive data (CWE-532)"
+    languages: [java]
+    severity: WARNING
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  - id: android-log-verbose
+    pattern: Log.v($TAG, ...)
+    message: "Log.v — verbose log may expose sensitive data (CWE-532)"
+    languages: [java]
+    severity: INFO
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  - id: android-log-info
+    pattern: Log.i($TAG, ...)
+    message: "Log.i — info log may expose sensitive data (CWE-532)"
+    languages: [java]
+    severity: INFO
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  - id: android-log-warn
+    pattern: Log.w($TAG, ...)
+    message: "Log.w — warning log may expose sensitive data (CWE-532)"
+    languages: [java]
+    severity: INFO
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  - id: android-log-wtf
+    pattern: Log.wtf($TAG, ...)
+    message: "Log.wtf — assert log may expose sensitive data (CWE-532)"
+    languages: [java]
+    severity: WARNING
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  - id: android-log-any
+    pattern: Log.$M($TAG, ...)
+    message: "Android Log call — verify no sensitive data in log message (CWE-532)"
+    languages: [java, kotlin]
+    severity: INFO
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  # ── CWE-319: Cleartext Transmission ──────────────────────────────────────
+
+  - id: android-cleartext-traffic
+    pattern: android:usesCleartextTraffic="true"
+    message: "usesCleartextTraffic=true — allows unencrypted HTTP (CWE-319)"
+    languages: [xml]
+    severity: ERROR
+    metadata: { cwe: CWE-319, owasp-mobile: M5, masvs: MSTG-NETWORK-2 }
+
+  - id: android-okhttp-http-url
+    pattern: $C.newCall(new Request.Builder().url("http://...").build())
+    message: "OkHttp HTTP URL — cleartext transmission (CWE-319)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-319, owasp-mobile: M5, masvs: MSTG-NETWORK-1 }
+
+  # ── CWE-295: Improper Certificate Validation ──────────────────────────────
+
+  - id: android-hostname-verifier-true
+    pattern: $V.setHostnameVerifier($X)
+    message: "Custom HostnameVerifier set — verify not bypassing checks (CWE-295)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-allow-all-hostname-verifier
+    pattern: $B.hostnameVerifier($H)
+    message: "Custom hostnameVerifier on OkHttp builder — verify not bypassing (CWE-295)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-ssl-socket-factory
+    pattern: $B.sslSocketFactory($F, $T)
+    message: "Custom SSLSocketFactory — verify TrustManager validates certs (CWE-295)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-webview-ssl-error
+    pattern: $H.proceed()
+    message: "onReceivedSslError proceed — ignores SSL certificate errors (CWE-295)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  # ── CWE-327: Weak Cryptography ────────────────────────────────────────────
+
+  - id: android-message-digest-md5
+    pattern: MessageDigest.getInstance("MD5")
+    message: "MD5 — cryptographically broken hash (CWE-327)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-327, owasp-mobile: M10, masvs: MSTG-CRYPTO-4 }
+
+  - id: android-message-digest-sha1
+    pattern: MessageDigest.getInstance("SHA-1")
+    message: "SHA-1 — weak hash algorithm (CWE-327)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-327, owasp-mobile: M10, masvs: MSTG-CRYPTO-4 }
+
+  - id: android-cipher-des
+    pattern: Cipher.getInstance("DES")
+    message: "DES cipher — cryptographically broken (CWE-327)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-327, owasp-mobile: M10, masvs: MSTG-CRYPTO-4 }
+
+  - id: android-cipher-ecb
+    pattern: Cipher.getInstance("$ALG/ECB/$PAD")
+    message: "ECB cipher mode — deterministic, insecure for multi-block data (CWE-327)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-327, owasp-mobile: M10, masvs: MSTG-CRYPTO-4 }
+
+  - id: android-weak-random
+    pattern: new Random()
+    message: "java.util.Random — not cryptographically secure (CWE-338)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-338, owasp-mobile: M10, masvs: MSTG-CRYPTO-6 }
+
+  # ── CWE-798: Hardcoded Credentials ───────────────────────────────────────
+
+  - id: android-hardcoded-string-password
+    patterns:
+      - pattern: 'String $X = "...";'
+      - metavariable-regex:
+          metavariable: $X
+          regex: "(?i)(password|passwd|secret|apikey|token|credential|pin)"
+    message: "Hardcoded credential string (CWE-798)"
+    languages: [java]
+    severity: ERROR
+    metadata: { cwe: CWE-798, owasp-mobile: M2, masvs: MSTG-STORAGE-14 }
+
+  - id: android-hardcoded-const-kotlin
+    patterns:
+      - pattern: 'const val $X = "..."'
+      - metavariable-regex:
+          metavariable: $X
+          regex: "(?i)(password|passwd|secret|apikey|api_key|token|credential|pin|cert_pin)"
+    message: "Hardcoded credential constant (CWE-798)"
+    languages: [kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-798, owasp-mobile: M2, masvs: MSTG-STORAGE-14 }
+
+  # ── CWE-284: Broken Access Control ───────────────────────────────────────
+
+  - id: android-exported-activity-xml
+    pattern: android:exported="true"
+    message: "Component exported — accessible to other apps (CWE-284)"
+    languages: [xml]
+    severity: INFO
+    metadata: { cwe: CWE-284, owasp-mobile: M1, masvs: MSTG-PLATFORM-2 }
+
+  - id: android-pending-intent-empty
+    pattern: PendingIntent.getActivity($CTX, $REQ, new Intent(), $FLAGS)
+    message: "Empty implicit PendingIntent — hijackable by other apps (CWE-939)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-939, owasp-mobile: M1, masvs: MSTG-PLATFORM-2 }
+
+  # ── CWE-749: WebView ──────────────────────────────────────────────────────
+
+  - id: android-webview-js-enabled
+    pattern: $S.setJavaScriptEnabled(true)
+    message: "JavaScript enabled in WebView — XSS attack surface (CWE-749)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-749, owasp-mobile: M1, masvs: MSTG-PLATFORM-5 }
+
+  - id: android-webview-add-js-interface
+    pattern: $WV.addJavascriptInterface($OBJ, $NAME)
+    message: "addJavascriptInterface — exposes Java/Kotlin to JavaScript (CWE-749)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-749, owasp-mobile: M1, masvs: MSTG-PLATFORM-7 }
+
+  # ── CWE-78: Command Injection ─────────────────────────────────────────────
+
+  - id: android-runtime-exec
+    pattern: Runtime.getRuntime().exec(...)
+    message: "Runtime.exec — OS command injection if input unsanitized (CWE-78)"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata: { cwe: CWE-78, owasp-mobile: M7, masvs: MSTG-ARCH-2 }
+
+  - id: android-process-builder
+    pattern: new ProcessBuilder(...)
+    message: "ProcessBuilder — verify no unsanitized user input in command (CWE-78)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-78, owasp-mobile: M7, masvs: MSTG-ARCH-2 }
+
+  # ── CWE-200: Sensitive Data Exposure ─────────────────────────────────────
+
+  - id: android-clipboard-write
+    pattern: $CM.setPrimaryClip($CLIP)
+    message: "ClipboardManager write — data readable by other apps (CWE-200)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-200, owasp-mobile: M9, masvs: MSTG-STORAGE-10 }
+
+  - id: android-get-external-storage
+    pattern: Environment.getExternalStorageDirectory()
+    message: "External storage — world-readable location (CWE-200)"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata: { cwe: CWE-200, owasp-mobile: M9, masvs: MSTG-STORAGE-2 }
+
+  # ── Rules for decompiled Java (jadx output of Kotlin APKs) ───────────────
+  # Kotlin compiles to Java — jadx produces Java with these patterns
+
+  - id: android-hardcoded-static-final
+    patterns:
+      - pattern: 'private static final String $X = "...";'
+      - metavariable-regex:
+          metavariable: $X
+          regex: "(?i)(password|passwd|secret|apikey|api_key|token|credential|pin|cert_pin|certpin|hostname)"
+    message: "Hardcoded static final String credential (CWE-798)"
+    languages: [java]
+    severity: ERROR
+    metadata: { cwe: CWE-798, owasp-mobile: M2, masvs: MSTG-STORAGE-14 }
+
+  - id: android-okhttp-hostname-verifier-java
+    pattern: $B.hostnameVerifier($V)
+    message: "Custom OkHttp HostnameVerifier — verify not bypassing (CWE-295)"
+    languages: [java]
+    severity: ERROR
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-okhttp-ssl-socket-factory-java
+    pattern: $B.sslSocketFactory($F, $T)
+    message: "Custom SSLSocketFactory on OkHttp — verify TrustManager validates certs (CWE-295)"
+    languages: [java]
+    severity: WARNING
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-ssl-context-init-java
+    pattern: $CTX.init($KM, $TM, $SR)
+    message: "SSLContext.init with custom TrustManager — verify validation not bypassed (CWE-295)"
+    languages: [java]
+    severity: WARNING
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-hostname-verify-return-true
+    pattern: |
+      public boolean verify(String $HOST, SSLSession $SESSION) {
+          return true;
+      }
+    message: "HostnameVerifier.verify always returns true — hostname check disabled (CWE-295)"
+    languages: [java]
+    severity: ERROR
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-new-hostname-verifier-anon
+    pattern: new HostnameVerifier() { ... }
+    message: "Anonymous HostnameVerifier implementation — verify not accepting all (CWE-295)"
+    languages: [java]
+    severity: WARNING
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-trust-manager-factory-init
+    pattern: $TMF.init($KS)
+    message: "TrustManagerFactory.init — verify using system trust store (CWE-295)"
+    languages: [java]
+    severity: INFO
+    metadata: { cwe: CWE-295, owasp-mobile: M5, masvs: MSTG-NETWORK-3 }
+
+  - id: android-http-logging-body
+    pattern: $L.setLevel(HttpLoggingInterceptor.Level.BODY)
+    message: "OkHttp BODY logging — request/response bodies logged including tokens (CWE-532)"
+    languages: [java]
+    severity: WARNING
+    metadata: { cwe: CWE-532, owasp-mobile: M9, masvs: MSTG-STORAGE-3 }
+
+  - id: android-retrofit-baseurl-http
+    pattern: $B.baseUrl("http://...")
+    message: "Retrofit base URL uses HTTP — cleartext transmission (CWE-319)"
+    languages: [java]
+    severity: ERROR
+    metadata: { cwe: CWE-319, owasp-mobile: M5, masvs: MSTG-NETWORK-1 }

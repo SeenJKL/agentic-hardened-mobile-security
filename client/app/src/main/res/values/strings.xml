@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">VulnLab</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_target_id">Target user ID (blank = self)</string>
+    <string name="hint_search">Search query (try: \' OR \'1\'=\'1)</string>
+    <string name="hint_export_format">Export format (try: json; id)</string>
+    <string name="hint_notes">Notes (for profile update)</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_get_profile">Get Profile</string>
+    <string name="btn_update_profile">Update Profile</string>
+    <string name="btn_search">Search Users</string>
+    <string name="btn_export">Export Profile</string>
+    <string name="btn_admin_list">Admin: List All Users</string>
+    <string name="btn_delete_user">Delete User</string>
+    <string name="status_not_logged_in">Not logged in</string>
+    <string name="output_placeholder">Output appears here</string>
+</resources>

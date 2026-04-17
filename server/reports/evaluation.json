@@ -1,0 +1,405 @@
+{
+  "app_id": "jakhar.aseem.diva",
+  "obfuscation_results": [
+    {
+      "technique": "none",
+      "label": "Original",
+      "static": 34,
+      "dynamic": 2,
+      "total": 36,
+      "baseline": 36,
+      "detection_rate": 1.0,
+      "cwes_detected": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-312",
+        "CWE-532",
+        "CWE-693",
+        "CWE-749",
+        "CWE-89",
+        "CWE-919"
+      ],
+      "cwes_missed": []
+    },
+    {
+      "technique": "rename",
+      "label": "Rename-Full",
+      "static": 24,
+      "dynamic": 2,
+      "total": 26,
+      "baseline": 36,
+      "detection_rate": 0.722,
+      "cwes_detected": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-312",
+        "CWE-532",
+        "CWE-693",
+        "CWE-89"
+      ],
+      "cwes_missed": [
+        "CWE-749",
+        "CWE-919"
+      ]
+    },
+    {
+      "technique": "rename-method",
+      "label": "Rename-Method",
+      "static": 31,
+      "dynamic": 0,
+      "total": 31,
+      "baseline": 36,
+      "detection_rate": 0.861,
+      "cwes_detected": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-312",
+        "CWE-532",
+        "CWE-693",
+        "CWE-749",
+        "CWE-89"
+      ],
+      "cwes_missed": [
+        "CWE-919"
+      ]
+    },
+    {
+      "technique": "rename-field",
+      "label": "Rename-Field",
+      "static": 31,
+      "dynamic": 0,
+      "total": 31,
+      "baseline": 36,
+      "detection_rate": 0.861,
+      "cwes_detected": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-312",
+        "CWE-532",
+        "CWE-693",
+        "CWE-749",
+        "CWE-89"
+      ],
+      "cwes_missed": [
+        "CWE-919"
+      ]
+    },
+    {
+      "technique": "string-encrypt",
+      "label": "String-Encrypt",
+      "static": 36,
+      "dynamic": 8,
+      "total": 44,
+      "baseline": 36,
+      "detection_rate": 1.222,
+      "cwes_detected": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-284",
+        "CWE-312",
+        "CWE-327",
+        "CWE-532",
+        "CWE-693",
+        "CWE-749",
+        "CWE-89"
+      ],
+      "cwes_missed": [
+        "CWE-919"
+      ]
+    },
+    {
+      "technique": "control-flow",
+      "label": "Control-Flow",
+      "static": 33,
+      "dynamic": 3,
+      "total": 36,
+      "baseline": 36,
+      "detection_rate": 1.0,
+      "cwes_detected": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-284",
+        "CWE-312",
+        "CWE-532",
+        "CWE-693",
+        "CWE-749",
+        "CWE-89",
+        "CWE-919"
+      ],
+      "cwes_missed": []
+    },
+    {
+      "technique": "packing",
+      "label": "Reorder+Nop",
+      "static": 33,
+      "dynamic": 4,
+      "total": 37,
+      "baseline": 36,
+      "detection_rate": 1.028,
+      "cwes_detected": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-284",
+        "CWE-312",
+        "CWE-532",
+        "CWE-693",
+        "CWE-749",
+        "CWE-89",
+        "CWE-919"
+      ],
+      "cwes_missed": []
+    }
+  ],
+  "track_metrics": [
+    {
+      "track": "static",
+      "tp": 5,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.625,
+      "recall": 0.455,
+      "f1": 0.526
+    },
+    {
+      "track": "dynamic",
+      "tp": 1,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.143,
+      "f1": 0.25
+    },
+    {
+      "track": "combined",
+      "tp": 6,
+      "fp": 2,
+      "fn": 6,
+      "precision": 0.75,
+      "recall": 0.5,
+      "f1": 0.6
+    }
+  ],
+  "cwe_coverage": {
+    "total_cwes_detected": 10,
+    "total_cwes_gt": 12,
+    "details": [
+      {
+        "cwe": "CWE-250",
+        "title": "CWE-250",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing",
+          "rename",
+          "rename-field",
+          "rename-method",
+          "string-encrypt"
+        ],
+        "technique_count": 7,
+        "resilient": true,
+        "sources": [
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-276",
+        "title": "Incorrect Default Permissions",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing",
+          "rename",
+          "rename-field",
+          "rename-method",
+          "string-encrypt"
+        ],
+        "technique_count": 7,
+        "resilient": true,
+        "sources": [
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-284",
+        "title": "Broken Access Control",
+        "detected_in": [
+          "control-flow",
+          "packing",
+          "string-encrypt"
+        ],
+        "technique_count": 3,
+        "resilient": false,
+        "sources": [
+          "dynamic"
+        ]
+      },
+      {
+        "cwe": "CWE-312",
+        "title": "Insecure Data Storage",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing",
+          "rename",
+          "rename-field",
+          "rename-method",
+          "string-encrypt"
+        ],
+        "technique_count": 7,
+        "resilient": true,
+        "sources": [
+          "dynamic",
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-327",
+        "title": "Weak Cryptography",
+        "detected_in": [
+          "string-encrypt"
+        ],
+        "technique_count": 1,
+        "resilient": false,
+        "sources": [
+          "dynamic",
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-532",
+        "title": "Sensitive Data in Logs",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing",
+          "rename",
+          "rename-field",
+          "rename-method",
+          "string-encrypt"
+        ],
+        "technique_count": 7,
+        "resilient": true,
+        "sources": [
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-693",
+        "title": "Protection Mechanism Failure",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing",
+          "rename",
+          "rename-field",
+          "rename-method",
+          "string-encrypt"
+        ],
+        "technique_count": 7,
+        "resilient": true,
+        "sources": [
+          "dynamic",
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-749",
+        "title": "Exposed Dangerous Method",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing",
+          "rename-field",
+          "rename-method",
+          "string-encrypt"
+        ],
+        "technique_count": 6,
+        "resilient": true,
+        "sources": [
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-89",
+        "title": "SQL Injection",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing",
+          "rename",
+          "rename-field",
+          "rename-method",
+          "string-encrypt"
+        ],
+        "technique_count": 7,
+        "resilient": true,
+        "sources": [
+          "dynamic",
+          "static"
+        ]
+      },
+      {
+        "cwe": "CWE-919",
+        "title": "CWE-919",
+        "detected_in": [
+          "control-flow",
+          "none",
+          "packing"
+        ],
+        "technique_count": 3,
+        "resilient": false,
+        "sources": [
+          "static"
+        ]
+      }
+    ]
+  },
+  "cross_track": {
+    "static_only": {
+      "count": 8,
+      "cwes": [
+        "",
+        "CWE-250",
+        "CWE-276",
+        "CWE-532",
+        "CWE-693",
+        "CWE-749",
+        "CWE-89",
+        "CWE-919"
+      ]
+    },
+    "dynamic_only": {
+      "count": 0,
+      "cwes": []
+    },
+    "both_tracks": {
+      "count": 1,
+      "cwes": [
+        "CWE-312"
+      ]
+    },
+    "note": "static-only CWEs validate Semgrep/MobSF; dynamic-only validates Frida injection; both = highest confidence findings"
+  },
+  "summary": {
+    "baseline_findings": 36,
+    "most_destructive": {
+      "technique": "rename",
+      "label": "Rename-Full",
+      "rate": 0.722,
+      "total": 26
+    },
+    "static_f1": 0.526,
+    "dynamic_f1": 0.25,
+    "combined_f1": 0.6,
+    "cwe_coverage": 10,
+    "cwe_gt": 12,
+    "key_finding": "ClassRename is most destructive (72% detection rate). Control-flow/packing have zero impact (100% detection)."
+  }
+}
